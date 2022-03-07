@@ -8,11 +8,12 @@
 ### Tips
 > Stream을 사용하여 코드를 간략화 할 수 있다. (자주 연습할것!!)
 
-`int max = IntStream.of(budgets).max().orElse(0);`
-
-`int sum = IntStream.of(budgets)
+```java
+int max = IntStream.of(budgets).max().orElse(0);
+int sum = IntStream.of(budgets)
                     .map(b -> Math.min(b, mid))
-                    .sum();`
+                    .sum();
+```
 
 
 

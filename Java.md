@@ -90,3 +90,10 @@ static Comparator<Object> hashCodeOrder = new Comparator<>() {
 static Comparator<Object> hashCodeOrder = Comparator.comparingInt(o -> o.hashCode());
 
 ```
+### 클래스와 멤버의 접근 제한
+> 의도치 않게 API로 공개되는 상황을 방지
+
+1. public 클래스의 인스턴스 필드는 public이 아니어야 한다.
+public 가변 필드를 갖는 클래스는 스레드에 안전하지 않다.
+
+2. 클래스에서 `public static final` 배열 필드를 두거나 반환하는 접근자 금지

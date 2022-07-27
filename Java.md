@@ -47,4 +47,46 @@ builder를 활용해 하위 클래스를 반환하는 것을 공변 반환 타�
 
 <hr/>
 
-### 
+### Comparable 구현
+> 인터페이스 구현에 적합한 상황
+알파벳, 숫자, 연대 같이 순서가 명확한 값 클래스 구현 시
+
+#### 예제
+```java
+private static final Comparator<PhoneNumber> COMPARATOR = comparingInt((PhoneNumber pn ) -> pn.areaCode)
+                                                            .thenComparingInt(pn -> pn.prefix)
+                                                            .thenComparingInt(pn -> pn.lineNum);
+
+public int compareTo(PhoneNumber pn) {
+    return COMPARATOR.compare(this, pn);
+}
+```
+
+- 첫 `comparingInt`는 객체 참조를 int타입 키에 매핑하여 키를 기준으로 순서를 정하는 비교자를 반환
+- 앞에서 비교 시 같을 경우 `thenComparingInt`로 계속 비교함
+
+#### 주의 (금지)
+추이성을 위배하는 해시코드 값의 차를 기준으로 하는 비교자이다.
+
+```java
+static Comparator<Object> hashCodeOrder = new Comparator<>() {
+    public int compare(Object o1, Object o2) {
+         return o1.hashCode() - o2.hashCode();
+    }
+}
+```
+이 방법은 정수 오버플로를 일으키거나 부동소수점 계산 방식에 따른 오류가 발생할 수 있다.
+대신 다음의 두가지 방법을 사용할 수 있다.
+
+```java
+// CASE 1
+static Comparator<Object> hashCodeOrder = new Comparator<>() {
+    public int compare(Object o1, Object o2) {
+         return Integer.compare(o1.hashCode(), o2.hashCode());
+    }
+}
+
+//CASE 2
+static Comparator<Object> hashCodeOrder = Comparator.comparingInt(o -> o.hashCode());
+
+```
